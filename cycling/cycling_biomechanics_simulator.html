@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cycling biomechanics simulator</title>
+<style>
+:root{color-scheme:light;--bg:#f4f6fa;--panel:#fff;--ink:#17243a;--muted:#627187;--line:#dce4ee;--blue:#245cce;--green:#16804b;--red:#c83442;--orange:#b66c11}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}main{max-width:1180px;margin:auto;padding:30px 20px 48px}h1{font-size:clamp(25px,4vw,36px);line-height:1.15;letter-spacing:-.035em;margin:0 0 8px}h2{font-size:18px;margin:0 0 12px;letter-spacing:-.015em}p{margin:0 0 12px}.intro{color:var(--muted);max-width:850px;margin-bottom:22px}.layout{display:grid;grid-template-columns:310px minmax(0,1fr);gap:16px;align-items:start}.panel{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:20px;box-shadow:0 3px 12px #20354a08}.controls{display:grid;gap:22px}.control label{display:flex;justify-content:space-between;align-items:baseline;font-weight:650;gap:10px}.control output{color:var(--blue);font-size:22px;font-weight:750;font-variant-numeric:tabular-nums;white-space:nowrap}input[type=range]{width:100%;margin:12px 0 4px;accent-color:var(--blue);cursor:pointer;height:22px}.ticks,.ends{display:flex;justify-content:space-between;font-size:11px;color:var(--muted);font-variant-numeric:tabular-nums}.ends{margin-top:5px;font-size:12px}.presets{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin-top:12px}button{font:inherit;font-size:13px;font-weight:650;border:1px solid var(--line);border-radius:8px;background:#fff;color:var(--ink);padding:8px 7px;cursor:pointer}button:hover{border-color:var(--blue);color:var(--blue)}button:focus-visible,input:focus-visible{outline:3px solid #9ab7fa;outline-offset:3px}button.active{background:var(--blue);color:white;border-color:var(--blue)}.reset{display:grid;gap:8px}.minor{font-size:12px;color:var(--muted)}.viz{display:grid;gap:16px}.headingline{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}.headingline h2{margin-bottom:0}.tag{font-size:12px;color:var(--muted)}svg{display:block;width:100%;height:auto;overflow:visible;font-family:inherit}.legend{display:flex;flex-wrap:wrap;gap:8px 16px;font-size:12px;color:var(--muted);margin:7px 0 0}.legend span{display:inline-flex;align-items:center;gap:6px}.swatch{width:20px;height:3px;background:var(--c);display:inline-block}.swatch.dash{height:0;border-top:2px dashed var(--c);background:none}.notice{font-size:13px;border-left:3px solid var(--orange);padding:9px 12px;background:#fff8ec;color:#81510e;margin:12px 0 0}.notice[hidden]{display:none}.mainmetric{border-top:1px solid var(--line);padding-top:15px;margin-top:15px}.mainmetric .number{font-size:clamp(34px,6vw,48px);font-weight:750;color:var(--blue);letter-spacing:-.04em;line-height:1.2;font-variant-numeric:tabular-nums}.metricgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:16px}.metric{border-top:1px solid var(--line);padding-top:10px;min-width:0}.metric small,.mainmetric small{display:block;color:var(--muted);font-size:12px}.metric strong{display:block;font-size:19px;font-variant-numeric:tabular-nums}.chartpanel,.tablepanel,.assumptions{margin-top:16px}.scroll{overflow-x:auto}table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;min-width:530px}th,td{text-align:right;padding:9px 10px;border-bottom:1px solid var(--line);white-space:nowrap}th:first-child,td:first-child{text-align:left}th{font-size:12px;color:var(--muted);font-weight:650}tr:last-child td{border-bottom:0}tr.selected{background:#edf3ff}td.good{color:var(--green)}td.bad{color:var(--red)}.assumptions{color:var(--muted);font-size:13px}.assumptions h2{color:var(--ink)}.assumptions p:last-child{margin-bottom:0}.equation{font-family:ui-monospace,monospace;font-size:12px;overflow-wrap:anywhere;background:var(--bg);padding:12px;border-radius:8px;margin:12px 0}.foot{font-size:12px;color:var(--muted);margin:15px 0 0}@media(max-width:750px){main{padding:18px 12px 30px}.layout{grid-template-columns:1fr}.panel{padding:15px}.controls{gap:15px}.metricgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}@media print{body{background:white}main{padding:0}.panel{box-shadow:none;break-inside:avoid}.layout{grid-template-columns:250px 1fr}.reset{display:none}}
+</style>
+</head>
+<body><main>
+<h1>Cycling biomechanics simulator</h1><p class="intro">Explore how elbow flexion and handlebar position change the estimated static triceps force. The saddle stays fixed; the handlebar reaction is assumed to act from the hand toward the shoulder.</p>
+<div class="layout">
+<section class="panel controls" aria-label="Simulation controls">
+<h2 style="margin-bottom:-10px">Position controls</h2>
+<div class="control"><label for="angle">Elbow angle <output id="angleOut" for="angle">155°</output></label><input id="angle" type="range" min="45" max="180" step="1" value="155"><div class="ticks"><span>45°</span><span>90°</span><span>135°</span><span>180°</span></div><div class="presets" id="presets"></div></div>
+<div class="control"><label for="reach">Handlebar reach <output id="reachOut" for="reach">0 cm</output></label><input id="reach" type="range" min="-30" max="30" step="1" value="0"><div class="ticks"><span>−30</span><span>−15</span><span>0</span><span>+15</span><span>+30</span></div><div class="ends"><span>← Backward / closer</span><span>Forward →</span></div></div>
+<div class="control"><label for="height">Handlebar height <output id="heightOut" for="height">0 cm</output></label><input id="height" type="range" min="-25" max="25" step="1" value="0"><div class="ticks"><span>−25</span><span>−10</span><span>0</span><span>+10</span><span>+25</span></div><div class="ends"><span>↓ Lower</span><span>Higher ↑</span></div></div>
+<div class="reset"><button id="resetBar">Reset handlebar</button><button id="resetAll">Reset everything (180°)</button></div><div class="minor">The reach and height sliders show offsets from the original grip position, not absolute bike dimensions.</div>
+</section>
+<section class="panel viz"><div class="headingline"><h2>Rider geometry &amp; forces</h2><span class="tag">Side view · equal axis scale</span></div><svg id="diagram" viewBox="0 0 690 430" role="img" aria-label="Cyclist posture and force diagram"></svg>
+<div class="legend"><span><i class="swatch" style="--c:var(--blue)"></i>Arm</span><span><i class="swatch" style="--c:var(--green)"></i>Hand reaction</span><span><i class="swatch" style="--c:var(--red)"></i>Upper-body weight</span><span><i class="swatch dash" style="--c:var(--orange)"></i>Moment arm</span><span><i class="swatch dash" style="--c:#9aa8bb"></i>Original 180° pose</span></div>
+<div id="notice" class="notice" hidden></div>
+<div class="mainmetric" aria-live="polite"><small>Estimated triceps force per arm</small><div class="number" id="force">—</div><div class="minor" id="forceNote"></div></div>
+<div class="metricgrid" id="metrics"></div></section>
+</div>
+<section class="panel chartpanel"><h2>Triceps force vs. elbow angle</h2><p class="minor">Current handlebar configuration compared with the original. The vertical scale is capped at 2,500 N; gaps indicate unreachable poses, invalid support conditions or values above the chart range.</p><svg id="chart" viewBox="0 0 690 290" role="img" aria-label="Triceps force versus elbow angle chart"></svg><div class="legend"><span><i class="swatch" style="--c:var(--blue)"></i>Current handlebar</span><span><i class="swatch dash" style="--c:#9aa8bb"></i>Original handlebar</span></div></section>
+<section class="panel tablepanel"><h2>Comparison at all elbow angles</h2><p class="minor">Force per arm. The adjusted column updates automatically as you move the handlebars. Click an angle in the controls to inspect its pose.</p><div class="scroll"><table><thead><tr><th>Elbow</th><th>Torso (adjusted)</th><th>Original force</th><th>Adjusted force</th><th>Change</th></tr></thead><tbody id="tableBody"></tbody></table></div></section>
+<section class="panel assumptions"><h2>Model and limitations</h2><p>75 kg reference cyclist; effective upper-body mass 35 kg (343.35 N); torso 60 cm; upper arm 30 cm; forearm + hand 35 cm; constant triceps moment arm 2.5 cm. Original grip: 95.67 cm forward and 5.14 cm above the saddle. The center of mass is at the midpoint of the torso. Both hands carry equal loads.</p><div class="equation">R = W × Sx / [4 × (Hx × uy − Hy × ux)]<br>M = R × d; Ftriceps = M / 0.025</div><p>S and H are shoulder and hand coordinates relative to the saddle (meters); u is the unit vector from hand to shoulder; R is the force per hand; d is the perpendicular distance from the elbow to the shoulder–hand line. The equation balances moments about the saddle, modeled as a pin that can supply horizontal and vertical reactions. The elbow is drawn below the shoulder–hand line. Force arrows indicate direction, not magnitude to scale.</p><p><strong>Not a measured physiological load:</strong> the direction of handlebar force is a modeling assumption, not determined by posture alone. The model omits separate pedal support, arm weight, passive joint structures, co-contraction and variable anatomical moment arms. The predicted zero at 180° is ideal axial loading. Very high forces near a singular geometry indicate failure of the assumed support strategy, not a realistic muscle requirement. This estimates static force, not energy expenditure or fatigue.</p></section><p class="foot">Standalone offline simulator · no external libraries, tracking or network access required.</p>
+</main>
+<script>
+'use strict';
+const RAD=Math.PI/180,W=35*9.81,T=.60,A=.30,B=.35,RM=.025,H0={x:.9567128974997731,y:.05143938508374857};
+const ANGLES=[180,165,150,135,120,105,90,75,60,45];
+const $=id=>document.getElementById(id), clamp=(n,lo,hi)=>Math.max(lo,Math.min(hi,n));
+const fmt=(n,d=0)=>Number.isFinite(n)?n.toLocaleString('en-US',{minimumFractionDigits:d,maximumFractionDigits:d}):'—';
+const signed=(n,d=0)=>`${n>0?'+':n<0?'−':''}${fmt(Math.abs(n),d)}`;
+function solve(a,h){
+ const l=Math.sqrt(A*A+B*B-2*A*B*Math.cos(a*RAD)),D=Math.hypot(h.x,h.y);
+ const c=(T*T+D*D-l*l)/(2*T*D);
+ if(!Number.isFinite(c)||Math.abs(c)>1+1e-10)return {geometry:false,ok:false,reason:'Geometrically unreachable. Move the handlebar or change the elbow angle.'};
+ const t=Math.atan2(h.y,h.x)+Math.acos(clamp(c,-1,1));
+ const s={x:T*Math.cos(t),y:T*Math.sin(t)},v={x:(h.x-s.x)/l,y:(h.y-s.y)/l},u={x:-v.x,y:-v.y};
+ const p=(A*A-B*B+l*l)/(2*l),d=a===180?0:A*B*Math.sin(a*RAD)/l;
+ const foot={x:s.x+p*v.x,y:s.y+p*v.y},e={x:foot.x+d*v.y,y:foot.y-d*v.x};
+ const lever=h.x*u.y-h.y*u.x;
+ const r={geometry:true,ok:false,t,s,e,foot,d,u,lever,h};
+ if(t< -1e-9||t>Math.PI/2+1e-9)return {...r,reason:'This geometry places the torso outside the modeled 0–90° forward riding range.'};
+ if(lever<=1e-8)return {...r,reason:'The assumed reaction cannot balance the body-weight moment (zero or negative support leverage).'};
+ const R=W*s.x/(4*lever),M=R*d,F=M/RM;
+ return {...r,ok:true,R,M,F,reason:F>2500?'Force exceeds the graph range. Near-singular support geometry may produce unrealistic force estimates.':''};
+}
+function geometricRange(h){const D=Math.hypot(h.x,h.y),lo=Math.max(Math.abs(D-T),Math.abs(A-B)),hi=Math.min(D+T,A+B);if(lo>hi+1e-10)return null;const angle=l=>Math.acos(clamp((A*A+B*B-l*l)/(2*A*B),-1,1))/RAD;return [angle(lo),angle(hi)];}
+const colors={blue:'#245cce',green:'#16804b',red:'#c83442',orange:'#b66c11',gray:'#9aa8bb',ink:'#17243a',muted:'#627187',grid:'#e6ebf2',torso:'#64748b'};
+const line=(x1,y1,x2,y2,stroke,width=1,extra='')=>`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${stroke}" stroke-width="${width}" stroke-linecap="round" ${extra}/>`;
+const text=(x,y,label,extra='')=>`<text x="${x}" y="${y}" fill="${colors.ink}" font-size="13" ${extra}>${label}</text>`;
+const circle=(x,y,r,fill,extra='')=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${fill}" ${extra}/>`;
+function drawDiagram(a,h,r){
+ const scale=420,X=x=>65+x*scale,Y=y=>320-y*scale,P=p=>`${X(p.x)},${Y(p.y)}`;
+ const L=(p,q,c,w=1,e='')=>line(X(p.x),Y(p.y),X(q.x),Y(q.y),c,w,e);
+ const dash='stroke-dasharray="6 5"';let svg='<defs><marker id="greenArrow" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0 0 L7 3.5 L0 7Z" fill="#16804b"/></marker><marker id="redArrow" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0 0 L7 3.5 L0 7Z" fill="#c83442"/></marker></defs>';
+ for(let i=0;i<=13;i++){const x=i/10;svg+=line(X(x),25,X(x),408,colors.grid);if(i%2===0)svg+=text(X(x),424,i*10,'text-anchor="middle" style="font-size:11px;fill:#627187"');}
+ for(let i=-2;i<=7;i++){const y=i/10;svg+=line(65,Y(y),625,Y(y),i===0?colors.gray:colors.grid,i===0?1.5:1,i===0?dash:'');svg+=text(54,Y(y)+4,i*10,'text-anchor="end" style="font-size:11px;fill:#627187"');}
+ svg+=text(12,20,'cm','style="font-size:11px;fill:#627187"');
+ const o={x:0,y:0},base=solve(180,H0);
+ svg+=`<polyline points="${P(o)} ${P(base.s)} ${P(base.e)} ${P(H0)}" fill="none" stroke="${colors.gray}" stroke-width="2" ${dash}/>`;
+ svg+=circle(X(H0.x),Y(H0.y),6,'none',`stroke="${colors.gray}" ${dash}`);
+ svg+=line(X(H0.x),Y(H0.y),X(h.x),Y(H0.y),colors.gray,1.3,dash)+line(X(h.x),Y(H0.y),X(h.x),Y(h.y),colors.gray,1.3,dash);
+ svg+=line(X(0)-15,Y(0)+7,X(0)+18,Y(0)+7,colors.ink,5)+line(X(0),Y(0)+8,X(0),Y(0)+42,colors.ink,5)+text(X(0)+6,Y(0)+57,'Saddle','style="font-size:11px"');
+ svg+=line(X(h.x)-14,Y(h.y)+7,X(h.x)+14,Y(h.y)+7,colors.ink,5)+line(X(h.x),Y(h.y)+8,X(h.x),Y(h.y)+34,colors.ink,5)+circle(X(h.x),Y(h.y),5,colors.blue);
+ if(r.geometry){
+ const {s,e,foot,t,d,u}=r;
+ svg+=L(o,s,colors.torso,13);
+ const head={x:s.x+.075*Math.cos(t),y:s.y+.075*Math.sin(t)+.045};
+ svg+=L(s,head,colors.torso,7)+circle(X(head.x),Y(head.y),17,'#e1e7ef',`stroke="${colors.torso}" stroke-width="2"`);
+ svg+=`<polyline points="${P(s)} ${P(e)} ${P(h)}" fill="none" stroke="${colors.blue}" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>`;
+ svg+=L(s,h,colors.green,1.8,dash);
+ if(d>1e-7){svg+=L(e,foot,colors.orange,2.4,'stroke-dasharray="3 3"')+circle(X(foot.x),Y(foot.y),3,colors.orange);if(d>.025)svg+=text(X((e.x+foot.x)/2)-9,Y((e.y+foot.y)/2)-6,'d',`fill="${colors.orange}" style="fill:${colors.orange};font-weight:650"`);}
+ if(r.ok){const end={x:h.x+.19*u.x,y:h.y+.19*u.y};svg+=L(h,end,colors.green,3,'marker-end="url(#greenArrow)"')+text(X(end.x),Y(end.y)-12,fmt(r.R,1)+' N / hand',`text-anchor="middle" style="fill:${colors.green};font-weight:650;font-size:12px"`);}
+ const com={x:s.x/2,y:s.y/2};svg+=circle(X(com.x),Y(com.y),5,colors.red)+line(X(com.x),Y(com.y),X(com.x),Y(com.y)+55,colors.red,2.8,'marker-end="url(#redArrow)"')+text(X(com.x)-10,Y(com.y)+41,'343 N',`text-anchor="end" style="fill:${colors.red};font-size:12px"`);
+ const ea=Math.atan2(-(s.y-e.y),s.x-e.x),eb=Math.atan2(-(h.y-e.y),h.x-e.x);let diff=(eb-ea+Math.PI*2)%(Math.PI*2);const sweep=diff<=Math.PI+1e-8?1:0;const delta=sweep?diff:diff-2*Math.PI;const er=27;const ax=X(e.x),ay=Y(e.y);svg+=`<path d="M${ax+er*Math.cos(ea)} ${ay+er*Math.sin(ea)} A${er} ${er} 0 0 ${sweep} ${ax+er*Math.cos(eb)} ${ay+er*Math.sin(eb)}" fill="none" stroke="${colors.blue}" stroke-width="1.7"/>`;
+ const mid=ea+delta/2;svg+=text(ax+43*Math.cos(mid),ay+43*Math.sin(mid)+4,a+'°',`text-anchor="middle" style="fill:${colors.blue};font-weight:750;font-size:14px"`);
+ const tr=42;svg+=`<path d="M${X(0)+tr} ${Y(0)} A${tr} ${tr} 0 0 ${t>=0?0:1} ${X(0)+tr*Math.cos(t)} ${Y(0)-tr*Math.sin(t)}" fill="none" stroke="${colors.ink}" stroke-width="1.4"/>`+text(X(0)+61,Y(0)-14,fmt(t/RAD,1)+'°','text-anchor="middle"');
+ for(const p of [o,s,e,h])svg+=circle(X(p.x),Y(p.y),5,colors.ink,'stroke="white" stroke-width="1.2"');
+ }else{svg+=`<rect x="160" y="72" width="365" height="65" rx="9" fill="#fff8ec" stroke="#e9c88c"/>`+text(342,97,'Position unreachable','text-anchor="middle" font-weight="700"')+text(342,118,'Adjust the elbow angle or handlebar.','text-anchor="middle" style="font-size:12px;fill:#81510e"');}
+ $('diagram').innerHTML=svg;
+}
+function drawChart(a,h,r){
+ const x=v=>66+(180-v)/135*590,y=f=>245-f/2500*218;let svg='';
+ for(let f=0;f<=2500;f+=500)svg+=line(66,y(f),656,y(f),colors.grid)+text(55,y(f)+4,fmt(f),'text-anchor="end" style="font-size:11px;fill:#627187"');
+ svg+=line(66,27,66,245,colors.gray)+line(66,245,656,245,colors.gray);
+ for(const v of ANGLES)svg+=text(x(v),264,v+'°','text-anchor="middle" style="font-size:11px;fill:#627187"');
+ svg+=text(16,18,'N','style="font-size:11px;fill:#627187"')+text(361,284,'Elbow angle','text-anchor="middle" style="font-size:12px;fill:#627187"');
+ function path(hh){let p='',prev=false;for(let i=0;i<=540;i++){const v=180-i/4,s=solve(v,hh);const ok=s.ok&&s.F<=2500;if(ok)p+=(prev?'L':'M')+x(v)+' '+y(s.F)+' ';prev=ok;}return p;}
+ svg+=`<path d="${path(H0)}" fill="none" stroke="${colors.gray}" stroke-width="2" stroke-dasharray="6 5"/><path d="${path(h)}" fill="none" stroke="${colors.blue}" stroke-width="2.8" stroke-linejoin="round"/>`;
+ svg+=line(x(a),27,x(a),245,colors.blue,1,'stroke-dasharray="3 4" opacity=".65"');
+ if(r.ok&&r.F<=2500)svg+=circle(x(a),y(r.F),5,colors.blue,'stroke="white" stroke-width="1.4"');
+ $('chart').innerHTML=svg;
+}
+function update(){
+ const a=+$('angle').value,dx=+$('reach').value,dy=+$('height').value,h={x:H0.x+dx/100,y:H0.y+dy/100},r=solve(a,h),base=solve(a,H0),range=geometricRange(h);
+ $('angleOut').textContent=a+'°';$('reachOut').textContent=signed(dx)+' cm';$('heightOut').textContent=signed(dy)+' cm';
+ document.querySelectorAll('[data-angle]').forEach(b=>{const sel=+b.dataset.angle===a;b.classList.toggle('active',sel);b.setAttribute('aria-pressed',String(sel));});
+ $('notice').hidden=!r.reason;$('notice').textContent=r.reason||'';
+ $('force').textContent=r.ok?fmt(r.F)+' N':'—';
+ $('forceNote').textContent=r.ok?`Equivalent to ${fmt(r.F/9.81,1)} kg-force`+(base.ok&&base.F>1e-8?` · ${signed((r.F/base.F-1)*100)}% vs. original at this angle`:''):'No valid static force estimate for this pose.';
+ const n=(v,d,unit)=>Number.isFinite(v)?fmt(v,d)+' '+unit:'—';
+ const metrics=[['Torso inclination',r.geometry?fmt(r.t/RAD,1)+'°':'—'],['Elbow torque',r.ok?n(r.M,2,'N·m'):'—'],['Total reaction / hand',r.ok?n(r.R,1,'N'):'—'],['External moment arm',r.geometry?n(r.d*100,1,'cm'):'—'],['Vertical reaction / hand',r.ok?n(r.R*r.u.y,1,'N'):'—'],['Backward reaction / hand',r.ok?n(-r.R*r.u.x,1,'N'):'—'],['Actual handlebar reach',n(h.x*100,1,'cm')],['Height relative to saddle',signed(h.y*100,1)+' cm'],['Geometric elbow range',range?fmt(range[0],1)+'–'+fmt(range[1],1)+'°':'Out of reach']];
+ $('metrics').innerHTML=metrics.map(([k,v])=>`<div class="metric"><small>${k}</small><strong>${v}</strong></div>`).join('');
+ $('tableBody').innerHTML=ANGLES.map(v=>{const o=solve(v,H0),s=solve(v,h),change=o.ok&&s.ok&&o.F>1e-8?(s.F/o.F-1)*100:null;return `<tr class="${a===v?'selected':''}"><td><strong>${v}°</strong></td><td>${s.geometry?fmt(s.t/RAD,1)+'°':'—'}</td><td>${o.ok?fmt(o.F)+' N':'—'}</td><td>${s.ok?fmt(s.F)+' N':'—'}</td><td class="${change===null?'':change<-.5?'good':change>.5?'bad':''}">${change===null?'—':signed(change)+'%'}</td></tr>`;}).join('');
+ drawDiagram(a,h,r);drawChart(a,h,r);
+}
+$('presets').innerHTML=ANGLES.map(a=>`<button type="button" data-angle="${a}" aria-pressed="false">${a}°</button>`).join('');
+$('presets').addEventListener('click',e=>{const b=e.target.closest('[data-angle]');if(b){$('angle').value=b.dataset.angle;update();}});
+for(const id of ['angle','reach','height'])$(id).addEventListener('input',update);
+$('resetBar').addEventListener('click',()=>{$('reach').value=0;$('height').value=0;update();});
+$('resetAll').addEventListener('click',()=>{$('angle').value=180;$('reach').value=0;$('height').value=0;update();});
+update();
+</script></body></html>
