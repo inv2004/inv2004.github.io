@@ -2,10 +2,16 @@
 <html lang="en">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Cycling biomechanics simulator</title>
+<title>Cycling biomechanics simulator · 2D axes</title>
 <style>
 :root{color-scheme:light;--bg:#f4f6fa;--panel:#fff;--ink:#17243a;--muted:#627187;--line:#dce4ee;--blue:#245cce;--green:#16804b;--red:#c83442;--orange:#b66c11}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}main{max-width:1180px;margin:auto;padding:30px 20px 48px}h1{font-size:clamp(25px,4vw,36px);line-height:1.15;letter-spacing:-.035em;margin:0 0 8px}h2{font-size:18px;margin:0 0 12px;letter-spacing:-.015em}p{margin:0 0 12px}.intro{color:var(--muted);max-width:850px;margin-bottom:22px}.layout{display:grid;grid-template-columns:310px minmax(0,1fr);gap:16px;align-items:start}.panel{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:20px;box-shadow:0 3px 12px #20354a08}.controls{display:grid;gap:22px}.control label{display:flex;justify-content:space-between;align-items:baseline;font-weight:650;gap:10px}.control output{color:var(--blue);font-size:22px;font-weight:750;font-variant-numeric:tabular-nums;white-space:nowrap}input[type=range]{width:100%;margin:12px 0 4px;accent-color:var(--blue);cursor:pointer;height:22px}.ticks,.ends{display:flex;justify-content:space-between;font-size:11px;color:var(--muted);font-variant-numeric:tabular-nums}.ends{margin-top:5px;font-size:12px}.presets{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin-top:12px}button{font:inherit;font-size:13px;font-weight:650;border:1px solid var(--line);border-radius:8px;background:#fff;color:var(--ink);padding:8px 7px;cursor:pointer}button:hover{border-color:var(--blue);color:var(--blue)}button:focus-visible,input:focus-visible{outline:3px solid #9ab7fa;outline-offset:3px}button.active{background:var(--blue);color:white;border-color:var(--blue)}.reset{display:grid;gap:8px}.minor{font-size:12px;color:var(--muted)}.viz{display:grid;gap:16px}.headingline{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}.headingline h2{margin-bottom:0}.tag{font-size:12px;color:var(--muted)}svg{display:block;width:100%;height:auto;overflow:visible;font-family:inherit}.legend{display:flex;flex-wrap:wrap;gap:8px 16px;font-size:12px;color:var(--muted);margin:7px 0 0}.legend span{display:inline-flex;align-items:center;gap:6px}.swatch{width:20px;height:3px;background:var(--c);display:inline-block}.swatch.dash{height:0;border-top:2px dashed var(--c);background:none}.notice{font-size:13px;border-left:3px solid var(--orange);padding:9px 12px;background:#fff8ec;color:#81510e;margin:12px 0 0}.notice[hidden]{display:none}.mainmetric{border-top:1px solid var(--line);padding-top:15px;margin-top:15px}.mainmetric .number{font-size:clamp(34px,6vw,48px);font-weight:750;color:var(--blue);letter-spacing:-.04em;line-height:1.2;font-variant-numeric:tabular-nums}.metricgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:16px}.metric{border-top:1px solid var(--line);padding-top:10px;min-width:0}.metric small,.mainmetric small{display:block;color:var(--muted);font-size:12px}.metric strong{display:block;font-size:19px;font-variant-numeric:tabular-nums}.chartpanel,.tablepanel,.assumptions{margin-top:16px}.scroll{overflow-x:auto}table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;min-width:530px}th,td{text-align:right;padding:9px 10px;border-bottom:1px solid var(--line);white-space:nowrap}th:first-child,td:first-child{text-align:left}th{font-size:12px;color:var(--muted);font-weight:650}tr:last-child td{border-bottom:0}tr.selected{background:#edf3ff}td.good{color:var(--green)}td.bad{color:var(--red)}.assumptions{color:var(--muted);font-size:13px}.assumptions h2{color:var(--ink)}.assumptions p:last-child{margin-bottom:0}.equation{font-family:ui-monospace,monospace;font-size:12px;overflow-wrap:anywhere;background:var(--bg);padding:12px;border-radius:8px;margin:12px 0}.foot{font-size:12px;color:var(--muted);margin:15px 0 0}@media(max-width:750px){main{padding:18px 12px 30px}.layout{grid-template-columns:1fr}.panel{padding:15px}.controls{gap:15px}.metricgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}@media print{body{background:white}main{padding:0}.panel{box-shadow:none;break-inside:avoid}.layout{grid-template-columns:250px 1fr}.reset{display:none}}
 .lockcontrol{display:grid;gap:6px;border:1px solid var(--line);border-radius:10px;padding:12px;background:#f8faff}.lockcontrol label{display:flex;align-items:center;gap:9px;font-weight:700;cursor:pointer}.lockcontrol input{width:18px;height:18px;margin:0;accent-color:var(--blue)}.lockcontrol .minor{margin:0}button:disabled,input[type=range]:disabled{opacity:.55;cursor:not-allowed}button:disabled:hover{border-color:var(--line);color:var(--ink)}
+
+/* Responsive dashboard and chart axis controls */
+main{max-width:1920px}.layout>.chartpanel{grid-column:1/-1;margin-top:0;min-width:0}.axis-choice{display:flex!important;justify-content:flex-start!important;align-items:center!important;gap:7px!important;font-size:12px;color:var(--muted);font-weight:550!important;margin-top:8px;cursor:pointer}.axis-choice input{width:16px;height:16px;margin:0;accent-color:var(--blue)}.axis-choice input:disabled+span{opacity:.55}.axis-role{font-size:11px;font-weight:650;color:var(--blue);margin-left:auto}.axis-info{border-top:1px solid var(--line);padding-top:12px;margin:0}.chartpanel .minor{margin-top:8px}.chartreadout{min-height:44px;background:var(--bg);border-radius:8px;padding:9px 12px;font-size:12px;color:var(--ink);margin-top:8px}.chartpanel svg{overflow:hidden}.chartpanel .legend{margin-top:12px}.heat-cell{cursor:crosshair}.heat-cell:hover{stroke:#17243a;stroke-width:1.3}.chartpanel h2{margin-bottom:8px}.chartpanel .chart-note{margin-top:12px}.chartpanel .legend[hidden]{display:none}
+@media(min-width:1200px){main{padding:24px 22px 40px}.layout{grid-template-columns:280px minmax(0,1fr) minmax(0,1.15fr);gap:14px}.layout>.chartpanel{grid-column:auto;position:sticky;top:14px}.layout>.panel{padding:16px}.metricgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(min-width:1600px){.layout{grid-template-columns:310px minmax(0,1fr) minmax(0,1.1fr);gap:18px}.layout>.panel{padding:20px}.metricgrid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media print{.layout>.chartpanel{position:static;grid-column:1/-1}}
 </style>
 </head>
 <body><main>
@@ -14,18 +20,18 @@
 <section class="panel controls" aria-label="Simulation controls">
 <h2 style="margin-bottom:-10px">Position controls</h2>
 <div class="lockcontrol"><label for="fixTorso"><input id="fixTorso" type="checkbox" aria-describedby="lockHint">Fix Torso inclination</label><p class="minor" id="lockHint" aria-live="polite">Elbow angle stays fixed when moving the handlebar; torso inclination changes.</p></div>
-<div class="control"><label for="angle">Elbow angle <output id="angleOut" for="angle">155°</output></label><input id="angle" type="range" min="45" max="180" step="any" value="155"><div class="ticks" id="angleTicks"><span>45°</span><span>90°</span><span>135°</span><span>180°</span></div><div class="presets" id="presets"></div></div>
-<div class="control"><label for="reach">Handlebar reach <output id="reachOut" for="reach">0 cm</output></label><input id="reach" type="range" min="-30" max="30" step="1" value="0"><div class="ticks"><span>−30</span><span>−15</span><span>0</span><span>+15</span><span>+30</span></div><div class="ends"><span>← Backward / closer</span><span>Forward →</span></div></div>
-<div class="control"><label for="height">Handlebar height <output id="heightOut" for="height">0 cm</output></label><input id="height" type="range" min="-25" max="25" step="1" value="0"><div class="ticks"><span>−25</span><span>−10</span><span>0</span><span>+10</span><span>+25</span></div><div class="ends"><span>↓ Lower</span><span>Higher ↑</span></div></div>
-<div class="reset"><button id="resetBar">Reset handlebar</button><button id="resetAll">Reset everything (180°)</button></div><div class="minor">The reach and height sliders show offsets from the original grip position. Reset handlebar preserves the torso lock; Reset everything releases it.</div>
+<div class="control"><label for="angle">Elbow angle <output id="angleOut" for="angle">155°</output></label><input id="angle" type="range" min="45" max="180" step="any" value="155"><label class="axis-choice" for="axis-angle"><input type="checkbox" id="axis-angle" data-axis="angle" checked><span>Use as chart axis</span><span class="axis-role" id="role-angle"></span></label><div class="ticks" id="angleTicks"><span>45°</span><span>90°</span><span>135°</span><span>180°</span></div><div class="presets" id="presets"></div></div>
+<div class="control"><label for="reach">Handlebar reach <output id="reachOut" for="reach">0 cm</output></label><input id="reach" type="range" min="-30" max="30" step="1" value="0"><label class="axis-choice" for="axis-reach"><input type="checkbox" id="axis-reach" data-axis="reach"><span>Use as chart axis</span><span class="axis-role" id="role-reach"></span></label><div class="ticks"><span>−30</span><span>−15</span><span>0</span><span>+15</span><span>+30</span></div><div class="ends"><span>← Backward / closer</span><span>Forward →</span></div></div>
+<div class="control"><label for="height">Handlebar height <output id="heightOut" for="height">0 cm</output></label><input id="height" type="range" min="-25" max="25" step="1" value="0"><label class="axis-choice" for="axis-height"><input type="checkbox" id="axis-height" data-axis="height"><span>Use as chart axis</span><span class="axis-role" id="role-height"></span></label><div class="ticks"><span>−25</span><span>−10</span><span>0</span><span>+10</span><span>+25</span></div><div class="ends"><span>↓ Lower</span><span>Higher ↑</span></div></div>
+<p class="minor axis-info" id="axisHint" aria-live="polite">Select up to two chart axes.</p><div class="reset"><button id="resetBar">Reset handlebar</button><button id="resetAll">Reset everything (180°)</button></div><div class="minor">The reach and height sliders show offsets from the original grip position. Reset handlebar preserves the torso lock; Reset everything releases it.</div>
 </section>
 <section class="panel viz"><div class="headingline"><h2>Rider geometry &amp; forces</h2><span class="tag">Side view · equal axis scale</span></div><svg id="diagram" viewBox="0 0 690 430" role="img" aria-label="Cyclist posture and force diagram"></svg>
 <div class="legend"><span><i class="swatch" style="--c:var(--blue)"></i>Arm</span><span><i class="swatch" style="--c:var(--green)"></i>Hand reaction</span><span><i class="swatch" style="--c:var(--red)"></i>Upper-body weight</span><span><i class="swatch dash" style="--c:var(--orange)"></i>Moment arm</span><span><i class="swatch dash" style="--c:#9aa8bb"></i>Original 180° pose</span></div>
 <div id="notice" class="notice" hidden></div>
 <div class="mainmetric" aria-live="polite"><small>Estimated triceps force per arm</small><div class="number" id="force">—</div><div class="minor" id="forceNote"></div></div>
 <div class="metricgrid" id="metrics"></div></section>
+<section class="panel chartpanel" aria-label="Interactive 2D chart"><div class="headingline"><h2 id="chartTitle">Triceps force vs. elbow angle</h2><span class="tag" id="chartMode">2D line chart</span></div><p class="minor" id="chartDescription"></p><svg id="chart" viewBox="0 0 690 350" role="img" aria-label="Interactive 2D triceps force chart"></svg><div class="legend" id="chartLegend"></div><div class="chartreadout" id="chartReadout" aria-live="off">Move over the chart to inspect values.</div><p class="minor chart-note">All forces are per arm. Colors and the line-chart scale are capped at 2,500 N; hover values are uncapped. Grey heatmap cells indicate invalid or unreachable positions.</p></section>
 </div>
-<section class="panel chartpanel"><h2>Triceps force vs. elbow angle</h2><p class="minor">Current handlebar configuration compared with the original. Curves sweep elbow angles with the torso free to rotate; the marker shows the actual selected pose. The vertical scale is capped at 2,500 N; gaps indicate unreachable poses, invalid support conditions or values above the chart range.</p><svg id="chart" viewBox="0 0 690 290" role="img" aria-label="Triceps force versus elbow angle chart"></svg><div class="legend"><span><i class="swatch" style="--c:var(--blue)"></i>Current handlebar</span><span><i class="swatch dash" style="--c:#9aa8bb"></i>Original handlebar</span></div></section>
 <section class="panel tablepanel"><h2>Comparison at all elbow angles</h2><p class="minor">Force per arm. The adjusted column updates automatically as you move the handlebars. Rows are hypothetical poses with the torso free to rotate. Uncheck Fix Torso inclination to select an elbow-angle preset.</p><div class="scroll"><table><thead><tr><th>Elbow</th><th>Torso (adjusted)</th><th>Original force</th><th>Adjusted force</th><th>Change</th></tr></thead><tbody id="tableBody"></tbody></table></div></section>
 <section class="panel assumptions"><h2>Model and limitations</h2><p>75 kg reference cyclist; effective upper-body mass 35 kg (343.35 N); torso 60 cm; upper arm 30 cm; forearm + hand 35 cm; constant triceps moment arm 2.5 cm. Original grip: 95.67 cm forward and 5.14 cm above the saddle. The center of mass is at the midpoint of the torso. Both hands carry equal loads.</p><div class="equation">R = W × Sx / [4 × (Hx × uy − Hy × ux)]<br>M = R × d; Ftriceps = M / 0.025</div><p>S and H are shoulder and hand coordinates relative to the saddle (meters); u is the unit vector from hand to shoulder; R is the force per hand; d is the perpendicular distance from the elbow to the shoulder–hand line. The equation balances moments about the saddle, modeled as a pin that can supply horizontal and vertical reactions. The elbow is drawn below the shoulder–hand line. Force arrows indicate direction, not magnitude to scale.</p><p><strong>Not a measured physiological load:</strong> the direction of handlebar force is a modeling assumption, not determined by posture alone. The model omits separate pedal support, arm weight, passive joint structures, co-contraction and variable anatomical moment arms. The predicted zero at 180° is ideal axial loading. Very high forces near a singular geometry indicate failure of the assumed support strategy, not a realistic muscle requirement. This estimates static force, not energy expenditure or fatigue.</p></section><p class="foot">Standalone offline simulator · no external libraries, tracking or network access required.</p>
 </main>
@@ -105,18 +111,70 @@ function drawDiagram(a,h,r){
  }
  $('diagram').innerHTML=svg;
 }
-function drawChart(a,h,r){
- const min=Number.isFinite(a)&&a<45?0:45,x=v=>66+(180-v)/(180-min)*590,y=f=>245-f/2500*218;let svg='';
- for(let f=0;f<=2500;f+=500)svg+=line(66,y(f),656,y(f),colors.grid)+text(55,y(f)+4,fmt(f),'text-anchor="end" style="font-size:11px;fill:#627187"');
- svg+=line(66,27,66,245,colors.gray)+line(66,245,656,245,colors.gray);
- for(const v of (min===0?[...ANGLES,30,15,0]:ANGLES))svg+=text(x(v),264,v+'°','text-anchor="middle" style="font-size:11px;fill:#627187"');
- svg+=text(16,18,'N','style="font-size:11px;fill:#627187"')+text(361,284,'Elbow angle','text-anchor="middle" style="font-size:12px;fill:#627187"');
- function path(hh){let p='',prev=false;for(let i=0;i<=(180-min)*4;i++){const v=180-i/4,s=solve(v,hh);const ok=s.ok&&s.F<=2500;if(ok)p+=(prev?'L':'M')+x(v)+' '+y(s.F)+' ';prev=ok;}return p;}
- svg+=`<path d="${path(H0)}" fill="none" stroke="${colors.gray}" stroke-width="2" stroke-dasharray="6 5"/><path d="${path(h)}" fill="none" stroke="${colors.blue}" stroke-width="2.8" stroke-linejoin="round"/>`;
- if(Number.isFinite(a))svg+=line(x(a),27,x(a),245,colors.blue,1,'stroke-dasharray="3 4" opacity=".65"');
- if(r.ok&&r.F<=2500)svg+=circle(x(a),y(r.F),5,colors.blue,'stroke="white" stroke-width="1.4"');
- $('chart').innerHTML=svg;
+const AXES={angle:{label:'Elbow angle',unit:'°',min:45,max:180,step:15},reach:{label:'Handlebar reach',unit:'cm',min:-30,max:30,step:10},height:{label:'Handlebar height',unit:'cm',min:-25,max:25,step:10}};
+let selectedAxes=['angle'];
+function axisMin(k){return k==='angle'&&lastAngle<45?0:AXES[k].min;}
+function axisValue(k,v){return k==='angle'?fmt(v,Math.abs(v-Math.round(v))<1e-8?0:1)+'°':signed(v,Math.abs(v-Math.round(v))<1e-8?0:1)+' cm';}
+function syncAxes(){
+ if(lockedTorso!==null&&selectedAxes.includes('angle')){selectedAxes=selectedAxes.filter(k=>k!=='angle');if(!selectedAxes.length)selectedAxes=['reach'];}
+ for(const k of Object.keys(AXES)){const i=selectedAxes.indexOf(k),b=$('axis-'+k);b.checked=i!==-1;b.disabled=(k==='angle'&&lockedTorso!==null)||(i===-1&&selectedAxes.length>=2);$('role-'+k).textContent=i===0?'X axis':i===1?'Y axis':'';}
+ $('axisHint').textContent=selectedAxes.length===2?'Two axes selected. Uncheck one to switch.':selectedAxes.length===1?'Select another axis for a force heatmap.':'Select an axis to display the chart.';
+ if(lockedTorso!==null)$('axisHint').textContent+=' Elbow angle is dependent while the torso is locked.';
 }
+function chartPose(values){const h={x:H0.x+values.reach/100,y:H0.y+values.height/100};return lockedTorso===null?solve(values.angle,h):solveLocked(h,lockedTorso);}
+const heatStops=[[0,[38,68,146]],[.25,[39,137,158]],[.5,[98,181,125]],[.75,[245,207,80]],[1,[184,42,60]]];
+function heatColor(f){const t=clamp(f/2500,0,1);let i=0;while(i<heatStops.length-2&&t>heatStops[i+1][0])i++;const [a,c]=heatStops[i],[b,d]=heatStops[i+1],q=(t-a)/(b-a);return 'rgb('+c.map((v,j)=>Math.round(v+(d[j]-v)*q)).join(',')+')';}
+function chartTicks(k){const min=axisMin(k),max=AXES[k].max,step=AXES[k].step;let out=[min];for(let v=Math.ceil(min/step)*step;v<max;v+=step)if(v>min&&v-min>=step/2&&max-v>=step/2)out.push(v);out.push(max);return out;}
+function drawChart(a,h,r){
+ syncAxes();const el=$('chart'),ks=selectedAxes.slice(),cur={angle:Number.isFinite(a)?a:lastAngle,reach:+$('reach').value,height:+$('height').value};let svg='';
+ const chartLabel=(x,y,label,extra='')=>text(x,y,label,'style="font-size:12px;fill:#627187" '+extra);
+ const other=Object.keys(AXES).filter(k=>!ks.includes(k)&&!(k==='angle'&&lockedTorso!==null)).map(k=>AXES[k].label+' '+axisValue(k,cur[k]));
+ if(lockedTorso!==null)other.push('torso locked at '+fmt(lockedTorso/RAD,1)+'°');
+ const context=other.length?' Held constant: '+other.join(' · ')+'.':'';
+ $('chartReadout').textContent=r.ok?'Current pose: '+fmt(r.F,1)+' N per arm · Hover for other values.':'Current pose is outside the static support model.';
+ if(!ks.length){el.setAttribute('viewBox','0 0 690 220');$('chartTitle').textContent='Triceps force chart';$('chartMode').textContent='No axes selected';$('chartDescription').textContent='Choose one or two chart axes beside the sliders.';$('chartLegend').hidden=true;el.innerHTML=text(345,100,'Select a chart axis to begin.','text-anchor="middle" style="font-size:16px;fill:#627187"');return;}
+ $('chartLegend').hidden=false;
+ const k=ks[0],lo=axisMin(k),hi=AXES[k].max,reverse=k==='angle';
+ const L=75,R=660,X=v=>L+(reverse?(hi-v)/(hi-lo):(v-lo)/(hi-lo))*(R-L);
+ const pointInfo=(values,z)=>ks.map(j=>AXES[j].label+' '+axisValue(j,values[j])).join(' · ')+' · '+(z.ok?fmt(z.F,1)+' N per arm'+(z.F>2500?' (above color/scale cap)':''):'Invalid / unreachable pose')+(lockedTorso!==null&&Number.isFinite(z.a)?' · Elbow '+axisValue('angle',z.a):'');
+ if(ks.length===1){
+  el.setAttribute('viewBox','0 0 690 350');$('chartTitle').textContent='Triceps force vs. '+AXES[k].label.toLowerCase();$('chartMode').textContent='2D line chart';$('chartDescription').textContent='The selected parameter is on X; force is on Y.'+context+' Gaps indicate invalid poses or forces above the chart range.';
+  const top=25,bottom=292,Y=f=>bottom-f/2500*(bottom-top);
+  for(let f=0;f<=2500;f+=500)svg+=line(L,Y(f),R,Y(f),colors.grid)+chartLabel(L-9,Y(f)+4,fmt(f),'text-anchor="end"');
+  svg+=line(L,top,L,bottom,colors.gray)+line(L,bottom,R,bottom,colors.gray)+chartLabel(16,16,'N');
+  for(const v of chartTicks(k))svg+=chartLabel(X(v),bottom+20,axisValue(k,v),'text-anchor="middle"');
+  svg+=chartLabel((L+R)/2,337,AXES[k].label,'text-anchor="middle"');
+  function path(base){let p='',prev=false;for(let i=0;i<=540;i++){const v=lo+(hi-lo)*i/540,values={...cur,[k]:v};if(base){values.reach=0;values.height=0;}const z=chartPose(values),ok=z.ok&&z.F<=2500;if(ok)p+=(prev?'L':'M')+X(v)+' '+Y(z.F)+' ';prev=ok;}return p;}
+  const compare=k==='angle'&&lockedTorso===null;
+  if(compare)svg+=`<path d="${path(true)}" fill="none" stroke="${colors.gray}" stroke-width="2" stroke-dasharray="6 5"/>`;
+  svg+=`<path d="${path(false)}" fill="none" stroke="${colors.blue}" stroke-width="2.8" stroke-linejoin="round"/>`;
+  if(Number.isFinite(cur[k]))svg+=line(X(cur[k]),top,X(cur[k]),bottom,colors.blue,1,'stroke-dasharray="3 4" opacity=".65"');
+  if(r.ok&&r.F<=2500)svg+=circle(X(cur[k]),Y(r.F),5,colors.blue,'stroke="white" stroke-width="1.5"');
+  // Transparent hover targets across the x-axis, including invalid regions.
+  for(let i=0;i<=180;i++){const v=lo+(hi-lo)*i/180,values={...cur,[k]:v},z=chartPose(values),x=X(v),w=(R-L)/180;svg+=`<rect x="${Math.max(L,x-w/2)}" y="${top}" width="${i===0||i===180?w/2:w}" height="${bottom-top}" fill="transparent" data-info="${pointInfo(values,z)}"/>`;}
+  $('chartLegend').innerHTML='<span><i class="swatch" style="--c:var(--blue)"></i>Current configuration</span>'+(compare?'<span><i class="swatch dash" style="--c:#9aa8bb"></i>Original handlebar</span>':'');
+ }else{
+  const j=ks[1],jlo=axisMin(j),jhi=AXES[j].max,top=24,bottom=340,Y=v=>bottom-(v-jlo)/(jhi-jlo)*(bottom-top);
+  el.setAttribute('viewBox','0 0 690 440');$('chartTitle').textContent='Triceps force heatmap';$('chartMode').textContent='2D · two input axes';$('chartDescription').textContent='X: '+AXES[k].label+' · Y: '+AXES[j].label+'. Color represents triceps force.'+context;
+  const nx=60,ny=48,w=(R-L)/nx,hh=(bottom-top)/ny;
+  for(let ix=0;ix<nx;ix++)for(let iy=0;iy<ny;iy++){
+   const v=lo+(hi-lo)*(reverse?1-(ix+.5)/nx:(ix+.5)/nx),b=jlo+(jhi-jlo)*(1-(iy+.5)/ny),values={...cur,[k]:v,[j]:b},z=chartPose(values);
+   svg+=`<rect class="heat-cell" x="${(L+ix*w).toFixed(3)}" y="${(top+iy*hh).toFixed(3)}" width="${(w+.04).toFixed(3)}" height="${(hh+.04).toFixed(3)}" fill="${z.ok?heatColor(z.F):'#e2e7ee'}" data-info="${pointInfo(values,z)}"/>`;
+  }
+  svg+=`<rect x="${L}" y="${top}" width="${R-L}" height="${bottom-top}" fill="none" stroke="#9aa8bb" pointer-events="none"/>`;
+  for(const v of chartTicks(k))svg+=chartLabel(X(v),bottom+20,axisValue(k,v),'text-anchor="middle"');
+  for(const v of chartTicks(j))svg+=chartLabel(L-9,Y(v)+4,axisValue(j,v),'text-anchor="end"');
+  svg+=chartLabel((L+R)/2,bottom+40,AXES[k].label,'text-anchor="middle"')+chartLabel(15,(top+bottom)/2,AXES[j].label,`text-anchor="middle" transform="rotate(-90 15 ${(top+bottom)/2})"`);
+  if(Number.isFinite(cur[k])&&Number.isFinite(cur[j])&&cur[k]>=lo&&cur[k]<=hi&&cur[j]>=jlo&&cur[j]<=jhi){const x=X(cur[k]),y=Y(cur[j]);svg+=`<g pointer-events="none">${line(x,top,x,bottom,'white',1.2,'stroke-dasharray="4 4" opacity=".75"')}${line(L,y,R,y,'white',1.2,'stroke-dasharray="4 4" opacity=".75"')}${circle(x,y,7,'white',`stroke="${colors.ink}" stroke-width="2.4"`)}${circle(x,y,2.4,colors.ink)}</g>`;}
+  const gradient=heatStops.map(([v,c])=>`<stop offset="${v*100}%" stop-color="rgb(${c.join(',')})"/>`).join('');svg+=`<defs><linearGradient id="heatScale">${gradient}</linearGradient></defs><rect x="${L}" y="392" width="${R-L}" height="12" rx="3" fill="url(#heatScale)"/>`;
+  for(let f=0;f<=2500;f+=500)svg+=chartLabel(L+f/2500*(R-L),420,fmt(f)+(f===2500?'+ N':''),'text-anchor="'+(f===0?'start':f===2500?'end':'middle')+'"');
+  $('chartLegend').innerHTML='<span><i class="swatch" style="--c:#e2e7ee;height:11px"></i>Invalid / unreachable</span><span>◉ Current pose</span>';
+ }
+ el.setAttribute('aria-label',$('chartTitle').textContent);el.innerHTML=svg;
+}
+$('chart').addEventListener('pointermove',e=>{const target=e.target.closest('[data-info]');if(target)$('chartReadout').textContent=target.dataset.info;});
+$('chart').addEventListener('click',e=>{const target=e.target.closest('[data-info]');if(target)$('chartReadout').textContent=target.dataset.info;});
+for(const k of Object.keys(AXES))$('axis-'+k).addEventListener('change',()=>{if($('axis-'+k).checked){if(selectedAxes.length<2&&!(k==='angle'&&lockedTorso!==null))selectedAxes.push(k);}else selectedAxes=selectedAxes.filter(v=>v!==k);update();});
 function update(){
  const dx=+$('reach').value,dy=+$('height').value,h=currentHandlebar(),locked=lockedTorso!==null;
  const r=locked?solveLocked(h,lockedTorso):solve(lastAngle,h),a=locked?r.a:lastAngle,base=Number.isFinite(a)?solve(a,H0):{ok:false},range=geometricRange(h);
@@ -149,6 +207,6 @@ $('fixTorso').addEventListener('change',()=>{
  update();
 });
 $('resetBar').addEventListener('click',()=>{$('reach').value=0;$('height').value=0;update();});
-$('resetAll').addEventListener('click',()=>{lockedTorso=null;lastAngle=180;$('reach').value=0;$('height').value=0;update();});
+$('resetAll').addEventListener('click',()=>{lockedTorso=null;lastAngle=180;selectedAxes=['angle'];$('reach').value=0;$('height').value=0;update();});
 update();
 </script></body></html>
